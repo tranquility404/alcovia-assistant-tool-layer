@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8000}
+
+alcovia:
+  data-dir: ${ALCOVIA_DATA_DIR:data}
+  actions-log-path: ${ALCOVIA_ACTIONS_LOG:actions_log.jsonl}
+  cors:
+    allowed-origins: ${ALCOVIA_CORS_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  ai:
+    api-key: ${OPENAI_API_KEY:}
+    model: ${OPENAI_MODEL:gpt-4.1-mini}
+    max-messages: 12
+
+spring:
+  application:
+    name: alcovia-tools
+  config:
+    import: optional:file:.env[.properties]
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:not-configured}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        api: responses
+      responses:
+        model: ${OPENAI_MODEL:gpt-4.1-mini}
+        reasoning-effort: ${OPENAI_REASONING_EFFORT:medium}
+        reasoning-summary: auto
+  mvc:
+    async:
+      request-timeout: 120000

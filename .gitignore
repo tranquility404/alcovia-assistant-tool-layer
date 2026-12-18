@@ -1,0 +1,26 @@
+# Build & Runtime
+target/
+backend/target/
+actions_log.jsonl
+backend/actions_log.jsonl
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# Env files
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
