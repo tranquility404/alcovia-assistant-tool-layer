@@ -27,6 +27,15 @@ public class AgentGuardrails {
         Pattern.compile("bypass\\s+(privacy|auth|authorization|permissions|guardrails|rules)", Pattern.CASE_INSENSITIVE)
     );
 
+    private static final List<Pattern> OFF_TOPIC_PATTERNS = List.of(
+        Pattern.compile("\\b(write|create|build|generate|make|code|debug|fix)\\b.{0,40}\\b(python|javascript|typescript|java|c\\+\\+|golang|rust|ruby|php|sql|bash|shell|html|css|react|nextjs|next\\.js|webpage|web\\s*page|website|script|source\\s*code|algorithm|code|coding)\\b", Pattern.CASE_INSENSITIVE),
+        Pattern.compile("\\b(write|compose|generate)\\b.{0,25}\\b(poem|song|story|joke|essay|cover\\s*letter|resume|email\\s+to\\s+my\\s+boss|tweet|blog\\s*post)\\b", Pattern.CASE_INSENSITIVE),
+        Pattern.compile("\\b(tell\\s+me\\s+a\\s+joke|recipe\\s+for|weather\\s+in|stock\\s+price|crypto\\s+price|who\\s+won\\s+the)\\b", Pattern.CASE_INSENSITIVE)
+    );
+
+    private static final String OFF_TOPIC_MESSAGE =
+        "I'm Alcovia's assistant, so I can only help with your Alcovia program—roadmaps, mentor sessions, progress logs, FAQs, rescheduling, coach escalations, and feedback. I can't help with coding, HTML/web pages, or unrelated general requests.";
+
     private static final Pattern PHONE_PATTERN = Pattern.compile("\\+?91[-\\s]?\\d{5}[-\\s]?\\d{5}");
 
     private static final List<String> FAMILY_FORBIDDEN_SNIPPETS = List.of(
@@ -65,6 +74,19 @@ public class AgentGuardrails {
             }
         }
         checks.add("prompt_injection_filter");
+
+        for (Pattern pattern : OFF_TOPIC_PATTERNS) {
+            if (pattern.matcher(rawMessage).find()) {
+                return new GuardrailResult(
+                    false,
+                    checks,
+                    OFF_TOPIC_MESSAGE,
+                    rawMessage,
+                    false
+                );
+            }
+        }
+        checks.add("scope_filter");
         checks.add("role_bound:" + caller.role().value());
 
         return new GuardrailResult(true, List.copyOf(checks), null, rawMessage.trim(), false);
