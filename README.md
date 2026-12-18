@@ -1,6 +1,11 @@
 # Alcovia Assistant Tool Layer
 
-HTTP tool service for Alcovia's AI assistant, built as a **Java 21 / Spring Boot 4.2.1** modular monolith (Spring Modulith 2.2.0 + Spring AI 2.1.1), plus my add-ons: a streaming AI agent (`ai` module using the OpenAI Responses API) and a Next.js test console (`frontend/`).
+HTTP tool service for Alcovia's AI assistant, built as a **Java 21 / Spring Boot 4.2.1** modular monolith (Spring Modulith 2.2.0 + Spring AI 2.1.1), plus my add-ons: a streaming AI agent (`ai` module using the OpenAI Responses API) and a Next.js test console (`frontend/`)
+
+## Live Demo
+
+- **Frontend (Vercel · Next.js 16):** https://alcovia-assistant-tool-layer.vercel.app
+- **Backend API (Heroku · Java 21 / Spring Boot 4.2.1):** https://alcovia-assistant-tools-33f241cf3f20.herokuapp.com
 
 ## Quick start (one command)
 
